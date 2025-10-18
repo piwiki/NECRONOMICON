@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Frases — El Necronomicón</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050406;
+  --panel: rgba(7,7,9,0.6);
+  --accent:#caa52b;
+  --muted:#a9a3a1;
+}
+html,body{height:100%;margin:0;font-family:'Crimson Text', serif;background: radial-gradient(ellipse at 10% 10%, rgba(100,100,110,0.06) 0%, transparent 20%), linear-gradient(180deg,#070609 0%, #020203 60%);color:#ece6df;overflow:hidden}
+
+.container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px;position:relative;z-index:2;opacity:0;transition:opacity 1s ease 0.5s;}
+.show-content{opacity:1;}
+
+.card{
+  width:860px;max-width:calc(100% - 48px);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));backdrop-filter: blur(3px);border-radius:18px;padding:40px 48px;box-shadow:0 10px 30px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.03);position:relative;overflow:hidden;
+  animation:flicker 6s ease-in-out infinite;
+}
+.card:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(0,0,0,0));pointer-events:none;mix-blend-mode:overlay}
+
+header{display:flex;align-items:baseline;gap:18px;margin-bottom:18px}
+.logo{font-family:'Cinzel', serif;font-weight:700;letter-spacing:6px;color:var(--accent);font-size:22px}
+.subtitle{font-size:13px;color:var(--muted);}
+
+h1{margin:6px 0 0 0;font-family:'Cinzel',serif;font-size:42px;letter-spacing:2px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:22px}
+
+.phrases{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.phrase{background:linear-gradient(180deg, rgba(0,0,0,0.22), rgba(255,255,255,0.02));padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);min-height:120px;display:flex;flex-direction:column;justify-content:center}
+.phrase p{margin:0;font-size:16px;line-height:1.55}
+.source{margin-top:12px;font-size:12px;color:var(--muted);}
+
+.foot{margin-top:22px;color:var(--muted);font-size:13px;text-align:right}
+
+@keyframes flicker{0%{filter:brightness(1)}50%{filter:brightness(0.96)}100%{filter:brightness(1)}}
+.glyph{position:absolute;right:18px;top:18px;opacity:0.12;font-size:82px;font-family:'Cinzel',serif;color:var(--accent);transform:rotate(-16deg)}
+
+@media (max-width:720px){.phrases{grid-template-columns:1fr}.logo{font-size:18px}h1{font-size:30px}}
+
+.intro-container {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+.glitch-text {
+  font-family: 'Cinzel', serif;
+  font-size: 64px;
+  color: #ff0033;
+  text-shadow: 2px 2px #330000;
+  letter-spacing: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #ff0033;
+  width: 0;
+  animation: typing 2s steps(12) forwards, glitch 1s infinite;
+  z-index:3;
+}
+@keyframes typing {0%{width:0;}100%{width:14ch;}}
+@keyframes glitch {0%{text-shadow:2px 0 red,-2px 0 blue;}25%{text-shadow:-2px 0 red,2px 0 blue;}50%{text-shadow:2px 2px red,-2px -2px blue;}75%{text-shadow:-2px -2px red,2px 2px blue;}100%{text-shadow:2px 0 red,-2px 0 blue;}}
+
+/* Luna sangrienta detrás del contenido */
+.blood-moon-bg {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle at 30% 30%, #ff6666, #660000 80%);
+  border-radius: 50%;
+  box-shadow: 0 0 100px 30px rgba(255,0,0,0.3);
+  z-index:0;
+}
+.blood-drop-bg {
+  position: fixed;
+  top: 350px;
+  left: 50%;
+  width: 12px;
+  height: 25px;
+  background: #8b0000;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: drip 3s infinite ease-in;
+  z-index:0;
+}
+@keyframes drip {
+  0% { opacity: 0; transform: translate(-50%, 0); height: 8px; }
+  10% { opacity: 1; }
+  50% { height: 35px; transform: translate(-50%, 50px); }
+  90% { opacity: 0; transform: translate(-50%, 90px); }
+  100% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Animación inicial solo del texto -->
+<div class="intro-container" id="intro">
+  <div class="glitch-text">PIWI STUDIOS</div>
+</div>
+
+<!-- Luna sangrienta fija de fondo -->
+<div class="blood-moon-bg"></div>
+<div class="blood-drop-bg"></div>
+
+<!-- Contenido principal -->
+<div class="container" id="main-content">
+  <article class="card" role="main">
+    <div class="glyph">ᚠ</div>
+    <header>
+      <div>
+        <div class="logo">NECRONOMICON</div>
+        <div class="subtitle">Colección de frases — estilo elegante y terrorífico</div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <h1>Frases seleccionadas</h1>
+        <div class="meta">Algunas son traducciones o citas clásicas; otras son líneas de estilo Necronomicon (ficticias/intencionalmente oscuras).</div>
+      </div>
+    </header>
+
+    <section class="phrases" aria-label="Listado de frases">
+      <div class="phrase">
+        <p><em>"Eso que no está muerto puede yacer eternamente; y, con extrañas eras, incluso la muerte puede morir."</em></p>
+        <div class="source">— Traducción libre de H. P. Lovecraft</div>
+      </div>
+      <div class="phrase">
+        <p><em>"En las páginas marchitas de lo olvidado, los nombres que no deben pronunciarse tiemblan a la luz del alba."</em></p>
+        <div class="source">— (Ficticio, inspirado en el Necronomicón)</div>
+      </div>
+      <div class="phrase">
+        <p><em>"Los sellos que contenían antiguas voces se deshilachan cuando alguien osa leerlos en la noche."</em></p>
+        <div class="source">— (Ficticio, tono grimorio)</div>
+      </div>
+      <div class="phrase">
+        <p><em>"En la costa donde los ángulos son imposibles, duerme lo que el hombre no debe soñar."</em></p>
+        <div class="source">— Inspirado en la mitología de los Mitos de Cthulhu</div>
+      </div>
+      <div class="phrase">
+        <p><em>"Bajo la luna sin nombre, los viejos ritos hablan y la piedra recuerda su propio idioma."</em></p>
+        <div class="source">— (Ficticio)</div>
+      </div>
+      <div class="phrase">
+        <p><em>"Quien busca en las grietas del tiempo encuentra más que historia: encuentra promesas rotas y juramentos que respiran."</em></p>
+        <div class="source">— (Ficticio, Necronomicón-style)</div>
+      </div>
+    </section>
+
+    <div class="foot">Diseño: elegante · atmósfera: terrorífica — Edita las frases libremente</div>
+  </article>
+</div>
+
+<script>
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    // Oculta solo el texto de intro
+    document.getElementById('intro').style.display = 'none';
+    // Muestra contenido
+    document.getElementById('main-content').classList.add('show-content');
+  },4000);
+});
+</script>
+</body>
+</html>
